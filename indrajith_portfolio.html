@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Indrajith V S — Data Scientist & ML Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #050a12;
+    --surface: #0c1420;
+    --card: #101b2a;
+    --border: rgba(99,179,237,0.12);
+    --accent: #4fc3f7;
+    --accent2: #38bdf8;
+    --gold: #f0c060;
+    --text: #e8edf5;
+    --muted: #7a8fa8;
+    --dim: #3a4a5c;
+    --glow: rgba(79,195,247,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .orb1 { width: 600px; height: 600px; background: #1a4a8a; top: -150px; left: -200px; animation: drift1 12s ease-in-out infinite alternate; }
+  .orb2 { width: 400px; height: 400px; background: #0e3a6a; bottom: -100px; right: -100px; animation: drift2 10s ease-in-out infinite alternate; }
+  .orb3 { width: 300px; height: 300px; background: #4fc3f750; top: 40%; left: 50%; transform: translate(-50%, -50%); animation: pulse 6s ease-in-out infinite; }
+
+  @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(60px, 40px); } }
+  @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-40px, 30px); } }
+  @keyframes pulse { 0%,100% { opacity: 0.08; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 0.18; transform: translate(-50%,-50%) scale(1.15); } }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 780px; }
+
+  .badge {
+    display: inline-block;
+    background: rgba(79,195,247,0.08);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  h1.hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #050a12;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #7dd9f7; box-shadow: 0 0 24px var(--glow); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--dim);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SCROLL LINE ── */
+  .scroll-line {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+    animation: fadeUp 1s 1s ease both;
+    z-index: 2;
+  }
+  .scroll-line span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .scroll-line .line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ── SECTION STYLES ── */
+  section { position: relative; z-index: 1; padding: 100px 24px; }
+
+  .container { max-width: 1060px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  h2.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 52px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #b0bfcf;
+    font-size: 1.02rem;
+    font-weight: 300;
+    margin-bottom: 18px;
+  }
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.93rem;
+    color: #9aafc2;
+  }
+  .info-list li .icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(79,195,247,0.07);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+  .info-list li a { color: var(--accent); text-decoration: none; }
+  .info-list li a:hover { text-decoration: underline; }
+
+  /* ── EDUCATION ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0 32px;
+    position: relative;
+    padding-bottom: 40px;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 160px;
+    top: 10px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--dim), transparent);
+  }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-dot {
+    position: absolute;
+    left: 156px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .timeline-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    padding-top: 4px;
+    text-align: right;
+    padding-right: 24px;
+  }
+  .timeline-content {
+    padding-left: 24px;
+  }
+  .timeline-content h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .timeline-content p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover {
+    border-color: rgba(79,195,247,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px var(--glow);
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+  .project-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .project-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.67rem;
+    color: var(--accent);
+    background: rgba(79,195,247,0.07);
+    border: 1px solid rgba(79,195,247,0.15);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .project-link:hover { border-color: var(--accent); }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.3s;
+  }
+  .skill-group:hover { border-color: rgba(79,195,247,0.28); }
+  .skill-group h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    font-size: 0.82rem;
+    color: #c0d0e0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--dim);
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+
+  /* ── HOBBIES ── */
+  #hobbies { background: var(--surface); }
+
+  .hobbies-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hobby-card {
+    flex: 1;
+    min-width: 200px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 34px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .hobby-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(79,195,247,0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .hobby-emoji { font-size: 2.8rem; margin-bottom: 14px; }
+  .hobby-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--text); margin-bottom: 8px; }
+  .hobby-card p { font-size: 0.87rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-left h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .contact-left p {
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 32px;
+    font-size: 1rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s;
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+  .contact-link .cl-icon {
+    width: 36px; height: 36px;
+    background: rgba(79,195,247,0.08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-right {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+  .contact-right p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  .mono-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--dim);
+    border-radius: 10px;
+    padding: 20px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #8ac4e0;
+    line-height: 1.9;
+  }
+  .mono-block .k { color: var(--accent2); }
+  .mono-block .s { color: var(--gold); }
+  .mono-block .c { color: #4a6a82; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #030810;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 32px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--dim);
+    letter-spacing: 0.05em;
+    position: relative; z-index: 1;
+  }
+  footer span { color: var(--muted); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,10,18,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo em { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 0.83rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    font-family: 'JetBrains Mono', monospace;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--dim), transparent);
+    margin: 0 auto;
+    max-width: 800px;
+    opacity: 0.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 36px; }
+    .timeline-item { grid-template-columns: 100px 1fr; }
+    .timeline-item::before { left: 100px; }
+    .timeline-dot { left: 96px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Indrajith <em>V S</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-inner">
+    <div class="badge">⟡ Open to Research &amp; Projects</div>
+    <h1 class="hero-name">Indrajith <em>V S</em></h1>
+    <p class="hero-sub">MSc Data Analytics &nbsp;·&nbsp; ML Researcher &nbsp;·&nbsp; Vision Transformers &nbsp;·&nbsp; Deep Learning</p>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/indrajith-v-s-295756377/" target="_blank" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/vsindrajith7" target="_blank" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:vsindrajith7@gmail.com" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+  <div class="scroll-line">
+    <span>SCROLL</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <div class="section-label">01 &mdash; About Me</div>
+        <h2 class="section-title">The mind behind<br/><em style="font-style:italic;color:var(--accent)">the data.</em></h2>
+        <p>I'm <strong>Indrajith V S</strong>, a passionate data science student currently pursuing my <strong>MSc in Data Analytics</strong>. With a strong mathematical foundation from my BSc in Mathematics at Sacred Heart College Thevara, I bridge the worlds of abstract theory and modern AI.</p>
+        <p>My research interests span <strong>Deep Learning</strong>, <strong>Machine Learning</strong>, and the cutting-edge domain of <strong>Vision Transformers</strong>. I love tackling problems that sit at the intersection of mathematics and computation.</p>
+        <p>Beyond academia, I find balance on the football field and through music — two passions that fuel my creative thinking.</p>
+      </div>
+      <div>
+        <ul class="info-list">
+          <li>
+            <div class="icon">🎓</div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.9rem;">MSc Data Analytics</strong>
+              <span style="font-size:0.82rem;">Currently Pursuing</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon">📐</div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.9rem;">BSc Mathematics</strong>
+              <span>Sacred Heart College, Thevara</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon">📍</div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.9rem;">Location</strong>
+              <span>Kerala, India</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon">✉️</div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.9rem;">Email</strong>
+              <a href="mailto:vsindrajith7@gmail.com">vsindrajith7@gmail.com</a>
+            </div>
+          </li>
+          <li>
+            <div class="icon">🔗</div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.9rem;">LinkedIn</strong>
+              <a href="https://www.linkedin.com/in/indrajith-v-s-295756377/" target="_blank">indrajith-v-s-295756377</a>
+            </div>
+          </li>
+          <li>
+            <div class="icon">💻</div>
+            <div>
+              <strong style="color:var(--text);display:block;font-size:0.9rem;">GitHub</strong>
+              <a href="https://github.com/vsindrajith7" target="_blank">vsindrajith7</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label reveal">02 &mdash; Education</div>
+    <h2 class="section-title reveal">Academic <em style="font-style:italic;color:var(--accent)">Journey</em></h2>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">2025 &mdash; Present</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>MSc Data Analytics</h3>
+          <p>Pursuing advanced studies in data science and machine learning. Focus areas include deep learning and computer vision.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022 &mdash; 2025</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>BSc Mathematics</h3>
+          <p>Sacred Heart College, Thevara &mdash; Built a rigorous mathematical foundation covering analysis, algebra, and number theory. Final project on <em style="color:var(--accent)">P-adic Numbers</em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">03 &mdash; Projects</div>
+    <h2 class="section-title reveal">Selected <em style="font-style:italic;color:var(--accent)">Work</em></h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">🔢</div>
+        <h3>P-adic Numbers</h3>
+        <p>Undergraduate research project exploring the theory of p-adic numbers — an alternative number system with deep connections to number theory, algebraic geometry, and cryptography.</p>
+        <div class="tag-row">
+          <span class="tag">Number Theory</span>
+          <span class="tag">Abstract Algebra</span>
+          <span class="tag">Research</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🧠</div>
+        <h3>Deep Learning: Vision Transformers</h3>
+        <p>Researching and implementing Vision Transformer (ViT) architectures under deep learning, exploring attention mechanisms for image classification and visual understanding tasks.</p>
+        <div class="tag-row">
+          <span class="tag">PyTorch</span>
+          <span class="tag">ViT</span>
+          <span class="tag">Attention</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+        <a href="https://github.com/vsindrajith7/vision_Transformers" target="_blank" class="project-link">
+          View on GitHub →
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">📊</div>
+        <h3>Machine Learning Research</h3>
+        <p>Developing and evaluating machine learning models across three projects: Malware Detection and Classification Using System Logs, Language Identification using Machine Learning, and Spam Classification.</p>
+        <div class="tag-row">
+          <span class="tag">Scikit-Learn</span>
+          <span class="tag">XGBoost</span>
+          <span class="tag">Python</span>
+        </div>
+        <a href="https://github.com/vsindrajith7/predictive-project-grp-2" target="_blank" class="project-link">
+          View on GitHub →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">04 &mdash; Skills</div>
+    <h2 class="section-title reveal">Technical <em style="font-style:italic;color:var(--accent)">Arsenal</em></h2>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">R</span>
+          <span class="skill-pill">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Deep Learning</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">PyTorch</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">Keras</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Machine Learning</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Scikit-Learn</span>
+          <span class="skill-pill">XGBoost</span>
+          <span class="skill-pill">LightGBM</span>
+          <span class="skill-pill">SVM</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Web Development</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Basics of HTML and CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Data & Analytics</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Matplotlib</span>
+          <span class="skill-pill">Seaborn</span>
+          <span class="skill-pill">Basics of Excel and SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Mathematics</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Linear Algebra</span>
+          <span class="skill-pill">Calculus</span>
+          <span class="skill-pill">Statistics</span>
+          <span class="skill-pill">Number Theory</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Known Tools</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Antigravity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <div class="container">
+    <div class="section-label reveal">05 &mdash; Beyond Code</div>
+    <h2 class="section-title reveal">Passions &amp; <em style="font-style:italic;color:var(--accent)">Interests</em></h2>
+    <div class="hobbies-row reveal">
+      <div class="hobby-card">
+        <div class="hobby-emoji">⚽</div>
+        <h3>Football</h3>
+        <p>The beautiful game teaches strategy, teamwork, and thinking on your feet — skills that translate directly into research and problem solving.</p>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🔬</div>
+        <h3>Research</h3>
+        <p>Constantly exploring new ideas at the frontier of AI and mathematics — from p-adic structures to attention mechanisms in vision transformers. My work spans deep learning research on Vision Transformers, along with machine learning research on malware detection and classification using system logs, language identification, and spam classification.</p>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🎵</div>
+        <h3>Music</h3>
+        <p>Music is mathematics in motion. Listening and discovering new sounds keeps creativity flowing and provides balance to analytical work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">06 &mdash; Contact</div>
+    <div class="contact-wrapper reveal">
+      <div class="contact-left">
+        <h3>Let's Connect &<br/>Collaborate</h3>
+        <p>Open to research collaborations, project discussions, and professional opportunities in data science and machine learning.</p>
+        <div class="contact-links">
+          <a href="mailto:vsindrajith7@gmail.com" class="contact-link">
+            <div class="cl-icon">✉️</div>
+            vsindrajith7@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/indrajith-v-s-295756377/" target="_blank" class="contact-link">
+            <div class="cl-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            LinkedIn Profile
+          </a>
+          <a href="https://github.com/vsindrajith7" target="_blank" class="contact-link">
+            <div class="cl-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <p>Here's a snapshot of who I am in code:</p>
+        <div class="mono-block">
+          <span class="c">// Indrajith V S — Portfolio 2025</span><br/>
+          <span class="k">const</span> indrajith = {<br/>
+          &nbsp;&nbsp;role: <span class="s">"Data Scientist"</span>,<br/>
+          &nbsp;&nbsp;degree: <span class="s">"MSc Data Analytics"</span>,<br/>
+          &nbsp;&nbsp;research: [<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Vision Transformers"</span>,<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Deep Learning"</span>,<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"P-adic Numbers"</span><br/>
+          &nbsp;&nbsp;],<br/>
+          &nbsp;&nbsp;hobbies: [<span class="s">"Football"</span>, <span class="s">"Music"</span>],<br/>
+          &nbsp;&nbsp;openTo: <span class="s">"Collaborations"</span><br/>
+          };<br/><br/>
+          <span class="c">// Let's build something great</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Indrajith V S</span> &nbsp;·&nbsp; vsindrajith7@gmail.com &nbsp;·&nbsp; Kerala, India &nbsp;·&nbsp; <span>Crafted with precision © 2025</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
